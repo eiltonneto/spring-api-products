@@ -7,7 +7,7 @@ API REST em Java com Spring Boot para cadastro e consulta de produtos. O projeto
 
 - Java 17
 - Spring Boot 3 (Web, Data JPA, Validation)
-- PostgreSQL (execução) e H2 em memória (testes)
+- PostgreSQL (execução padrão) e H2 em memória (perfil `h2` e testes)
 - Maven (com Maven Wrapper)
 - JUnit 5, Mockito e MockMvc
 
@@ -46,6 +46,16 @@ exceptions/    GlobalExceptionHandler    erros HTTP no formato ProblemDetail
    ```
 
 A API fica em `http://localhost:8080`. As tabelas são criadas automaticamente na primeira execução.
+
+### Rodar sem PostgreSQL (H2 em memória)
+
+Para testar rapidamente, sem instalar banco, use o perfil `h2`. Os dados somem ao encerrar a aplicação.
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=h2
+```
+
+O console do H2 fica em `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:products`, usuário `sa`, senha vazia).
 
 ## Endpoints
 
