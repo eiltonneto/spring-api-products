@@ -1,26 +1,35 @@
 package com.example.springboot.models;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-// Entidade da base de dados definida pelas anotações abaixo:
+// Entidade JPA: cada objeto desta classe é uma linha da tabela tb_products.
 @Entity
-@Table(name = "TB PRODUCTS") // Nome da tabela a ser criada
+// O nome antigo "TB PRODUCTS" tinha espaço, o que gera erro no SQL criado pelo Hibernate.
+@Table(name = "tb_products")
+public class ProductModel implements Serializable {
+    private static final long serialVersionUID = 1L;
 
-public class ProductModel implements Serializable { // Interface de marcação sem métodos - Informa ao JVM que a classe terá serializações (modificações, conversões...)
-    private static final long serialVersionUID = 1l; // Número do controle de versão para cada uma das classes que forem serializadas
-
-    // Atributos do modelo -> Colunas da tabela
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private UUID idProduct; // Identificador único -> Identificadores distribuídos universais sem conflitos
+    private UUID idProduct;
+
+    @Column(nullable = false, length = 120)
     private String name;
+
+    // "value" é palavra reservada em alguns bancos (como o H2), então a coluna tem outro nome.
+    // precision/scale: até 19 dígitos no total, 2 casas decimais (dinheiro nunca usa double).
+    @Column(name = "product_value", nullable = false, precision = 19, scale = 2)
     private BigDecimal value;
 
-    // Próximo passo: Gerar Getters e Setters para cada um dos atributos
     public UUID getIdProduct() {
         return idProduct;
     }
