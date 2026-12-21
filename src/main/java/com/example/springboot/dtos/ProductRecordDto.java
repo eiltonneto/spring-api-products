@@ -2,14 +2,21 @@ package com.example.springboot.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
-// Records modelam dados imutáveis, significa que, uma vez criado o objeto, seus valores não podem ser alterados
-// Métodos getters são os únicos necessários e gerados automaticamente
 
-// Anotações para validação das atributos -> @NotBlank : Nome não pode ser nulo e nem ter menos de 3 caracteres
-// Valor não pode ser nulo, deve existir um valor para esse objeto - @NotNull garante isso
-public record ProductRecordDto(@NotBlank String name, @NotNull BigDecimal value) {
+// DTO de ENTRADA (o que o cliente envia no POST/PUT). Um record é imutável e já gera
+// construtor, getters (name(), value()), equals, hashCode e toString.
+//
+// As anotações abaixo são validadas pelo Spring quando o controller usa @Valid.
+public record ProductRecordDto(
+        @NotBlank(message = "O nome é obrigatório")
+        @Size(max = 120, message = "O nome deve ter no máximo 120 caracteres")
+        String name,
 
-    
+        @NotNull(message = "O valor é obrigatório")
+        @Positive(message = "O valor deve ser maior que zero")
+        BigDecimal value) {
 }
